@@ -23,7 +23,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: train
+  group: train-${{ inputs.model }}
   cancel-in-progress: false
 
 jobs:
@@ -94,12 +94,13 @@ jobs:
           import json, sys
           d = sys.argv[1]
           m = json.load(open(f"results/{d}/metrics.json"))
-          keep = {k: v for k, v in m.items() if k not in ("history",)}
-          json.dump(keep, open(f"results/committed/{d}.json", "w"), indent=2)
+          json.dump(m, open(f"results/committed/{d}.json", "w"), indent=2)
           PY
+            python -c "import numpy as np,sys; d=sys.argv[1]; np.savez_compressed(f'results/committed/{d}_test_probs.npz', p=np.load(f'results/{d}/test_probs.npy').astype('float16'))" "$d"
           done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f results/committed docs/RESULTS.md docs/sample_report.html docs/sample_findings.json
           git commit -m "Training results: $RUN_NAME vs TF-IDF baseline [skip ci]" || echo "nothing to commit"
-          git push
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"
