@@ -1,5 +1,7 @@
 # clauselens
 
+![clauselens: find the clauses that matter in a commercial contract](docs/assets/clauselens-banner.png)
+
 **Find the clauses that matter in a commercial contract.** A transformer (DeBERTa-v3) fine-tuned on
 CUAD, 510 contracts annotated by lawyers, to detect 37 clause types: change of control, uncapped
 liability, most-favoured-nation, non-compete, anti-assignment and more. It's evaluated honestly
