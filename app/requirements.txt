@@ -1,0 +1,8 @@
+clauselens @ git+https://github.com/dcol91869/clauselens
+gradio>=4.44
+torch
+transformers>=4.44
+sentencepiece
+protobuf
+tiktoken
+huggingface_hub

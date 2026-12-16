@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clauselens"
+version = "0.1.0"
+description = "Contract clause detection on CUAD: fine-tuned DeBERTa vs TF-IDF baseline, clause- and contract-level evaluation, review-priority triage"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "pyarrow>=14",
+  "scikit-learn>=1.3",
+  "scipy>=1.10",
+  "joblib>=1.3",
+]
+
+[project.optional-dependencies]
+train = ["torch>=2.2", "transformers>=4.44", "sentencepiece>=0.2", "protobuf>=4", "tiktoken>=0.7", "huggingface_hub>=0.24"]
+app = ["clauselens[train]", "gradio>=4.44"]
+dev = ["clauselens[train]", "pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+clauselens = "clauselens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]
+
+[tool.ruff]
+line-length = 120
+src = ["src"]
+extend-exclude = ["app/sample_agreement.txt"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

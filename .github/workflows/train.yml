@@ -1,0 +1,105 @@
+name: Train and evaluate
+
+# Fine-tunes the transformer on CUAD on a standard GitHub runner (CPU), evaluates it against the
+# TF-IDF baseline on CUAD's official test contracts, and commits the metrics and RESULTS.md back.
+# Model weights are uploaded as an artefact, and to the Hugging Face Hub if HF_TOKEN is set.
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Hugging Face model id to fine-tune"
+        default: microsoft/deberta-v3-small
+      epochs:
+        default: "3"
+      max_minutes:
+        description: "Training time budget (the job limit is 6 h)"
+        default: "270"
+      hub_repo:
+        description: "Push the model to this Hugging Face repo (needs HF_TOKEN secret); blank = skip"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: train
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install (CPU-only torch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[train]"
+          python -c "import torch; print('torch', torch.__version__, 'threads', torch.get_num_threads())"
+
+      - name: Fetch CUAD v1 (CC BY 4.0)
+        run: |
+          git clone --depth 1 https://github.com/TheAtticusProject/cuad /tmp/cuad
+          mkdir -p /tmp/cuad_data && unzip -q -o /tmp/cuad/data.zip -d /tmp/cuad_data
+
+      - name: Build clause dataset
+        run: clauselens prepare --cuad /tmp/cuad_data --out data/chunks.parquet
+
+      - name: TF-IDF baseline
+        run: clauselens baseline --data data/chunks.parquet --out results/tfidf
+
+      - name: Fine-tune ${{ inputs.model }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          NAME=$(basename "${{ inputs.model }}")
+          echo "RUN_NAME=$NAME" >> $GITHUB_ENV
+          ARGS=""
+          if [ -n "${{ inputs.hub_repo }}" ]; then ARGS="--push-to-hub ${{ inputs.hub_repo }}"; fi
+          clauselens train --data data/chunks.parquet --model "${{ inputs.model }}" --out "results/$NAME" \
+            --epochs ${{ inputs.epochs }} --max-minutes ${{ inputs.max_minutes }} $ARGS
+
+      - name: Results report
+        run: |
+          clauselens report --run tfidf=results/tfidf --run "$RUN_NAME=results/$RUN_NAME" --out docs/RESULTS.md \
+            --examples "Change Of Control" "Most Favored Nation" "Uncapped Liability" "Competitive Restriction Exception"
+          cat docs/RESULTS.md >> $GITHUB_STEP_SUMMARY
+
+      - name: Demo on the sample agreement
+        run: |
+          clauselens predict examples/sample_agreement.txt --model "results/$RUN_NAME/model" \
+            --html docs/sample_report.html --json docs/sample_findings.json | tee -a $GITHUB_STEP_SUMMARY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-${{ env.RUN_NAME }}
+          path: |
+            results/${{ env.RUN_NAME }}/model
+            results/${{ env.RUN_NAME }}/metrics.json
+          retention-days: 30
+
+      - name: Commit metrics and report
+        run: |
+          mkdir -p results/committed
+          for d in tfidf "$RUN_NAME"; do
+            python - "$d" <<'PY'
+          import json, sys
+          d = sys.argv[1]
+          m = json.load(open(f"results/{d}/metrics.json"))
+          keep = {k: v for k, v in m.items() if k not in ("history",)}
+          json.dump(keep, open(f"results/committed/{d}.json", "w"), indent=2)
+          PY
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f results/committed docs/RESULTS.md docs/sample_report.html docs/sample_findings.json
+          git commit -m "Training results: $RUN_NAME vs TF-IDF baseline [skip ci]" || echo "nothing to commit"
+          git push
