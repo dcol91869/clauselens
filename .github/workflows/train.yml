@@ -13,8 +13,11 @@ on:
       epochs:
         default: "3"
       max_minutes:
-        description: "Training time budget (the job limit is 6 h)"
-        default: "270"
+        description: "Training time budget (the job limit is 6 h; leave ~60 min for evaluation)"
+        default: "200"
+      max_train_samples:
+        description: "Cap on training samples (blank = all positives + 3x negatives)"
+        default: ""
       hub_repo:
         description: "Push the model to this Hugging Face repo (needs HF_TOKEN secret); blank = skip"
         default: ""
@@ -64,6 +67,7 @@ jobs:
           echo "RUN_NAME=$NAME" >> $GITHUB_ENV
           ARGS=""
           if [ -n "${{ inputs.hub_repo }}" ]; then ARGS="--push-to-hub ${{ inputs.hub_repo }}"; fi
+          if [ -n "${{ inputs.max_train_samples }}" ]; then ARGS="$ARGS --max-train-samples ${{ inputs.max_train_samples }}"; fi
           clauselens train --data data/chunks.parquet --model "${{ inputs.model }}" --out "results/$NAME" \
             --epochs ${{ inputs.epochs }} --max-minutes ${{ inputs.max_minutes }} $ARGS
 

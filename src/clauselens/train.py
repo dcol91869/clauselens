@@ -72,11 +72,17 @@ def _batches(texts: list[str], tok, max_len: int, batch_size: int, sort: bool):
 
 
 @torch.no_grad()
-def predict_proba(model, tok, texts: list[str], max_len: int = 256, batch_size: int = 64) -> np.ndarray:
+def predict_proba(
+    model, tok, texts: list[str], max_len: int = 256, batch_size: int = 64, log_every: int = 0
+) -> np.ndarray:
     model.eval()
     out = np.zeros((len(texts), model.config.num_labels), dtype=np.float32)
-    for idx, enc in _batches(texts, tok, max_len, batch_size, sort=True):
+    t0 = time.time()
+    for b, (idx, enc) in enumerate(_batches(texts, tok, max_len, batch_size, sort=True)):
         out[idx] = torch.sigmoid(model(**enc).logits).float().numpy()
+        if log_every and (b + 1) % log_every == 0:
+            done = (b + 1) * batch_size
+            print(f"  scoring {done}/{len(texts)} ({done / (time.time() - t0):.1f}/s)", flush=True)
     return out
 
 
@@ -96,13 +102,21 @@ def train(
     max_minutes: float | None = None,
     eval_every_epoch: bool = True,
     log_every: int = 50,
+    max_train_samples: int | None = None,
 ) -> dict:
     set_seed(seed)
     torch.set_num_threads(os.cpu_count() or 1)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tr = sample_train(df[df.split == "train"], neg_ratio, seed)
+    if max_train_samples and len(tr) > max_train_samples:
+        tr = tr.sample(max_train_samples, random_state=seed)
     va, te = df[df.split == "val"], df[df.split == "test"]
+    print(
+        f"torch {torch.__version__} | threads {torch.get_num_threads()} | train {len(tr):,} | val {len(va):,} | "
+        f"test {len(te):,}",
+        flush=True,
+    )
     y_tr, y_va, y_te = label_matrix(tr.labels), label_matrix(va.labels), label_matrix(te.labels)
 
     loss_fn = nn.BCEWithLogitsLoss(pos_weight=pos_weights(y_tr))
@@ -140,7 +154,7 @@ def train(
             opt.zero_grad(set_to_none=True)
             running += loss.item()
             step += 1
-            if log_every and (b + 1) % log_every == 0:
+            if log_every and ((b + 1) % log_every == 0 or b + 1 in (1, 5, 10, 25)):
                 rate = step * batch_size / (time.time() - t0)
                 print(
                     f"epoch {epoch + 1} step {b + 1}/{len(chunks)} loss {running / log_every:.4f} "
@@ -152,7 +166,7 @@ def train(
                 print("time budget reached: stopping training", flush=True)
                 break
         if eval_every_epoch or epoch == epochs - 1 or (deadline and time.time() > deadline):
-            p_va = predict_proba(model, tok, va.text.tolist(), max_len)
+            p_va = predict_proba(model, tok, va.text.tolist(), max_len, log_every=20)
             m = evaluate(va, y_va, p_va, tune_thresholds(y_va, p_va))
             history.append({"epoch": epoch + 1, "steps": step, **summary(m)})
             print(f"epoch {epoch + 1} val: {summary(m)}", flush=True)
@@ -166,7 +180,7 @@ def train(
     model = AutoModelForSequenceClassification.from_pretrained(out_dir / "model")
     p_va = predict_proba(model, tok, va.text.tolist(), max_len)
     th = tune_thresholds(y_va, p_va)
-    p_te = predict_proba(model, tok, te.text.tolist(), max_len)
+    p_te = predict_proba(model, tok, te.text.tolist(), max_len, log_every=40)
     metrics = evaluate(te, y_te, p_te, th)
     (out_dir / "model" / "thresholds.json").write_text(
         json.dumps(dict(zip(LABELS, th.round(3).tolist(), strict=True)), indent=2)
@@ -201,11 +215,14 @@ def main() -> None:
     ap.add_argument("--max-len", type=int, default=256)
     ap.add_argument("--neg-ratio", type=float, default=3.0)
     ap.add_argument("--max-minutes", type=float)
+    ap.add_argument("--max-train-samples", type=int)
     ap.add_argument("--seed", type=int, default=13)
     ap.add_argument("--push-to-hub", help="Hugging Face repo id, e.g. user/clauselens-deberta-v3-small")
     a = ap.parse_args()
 
+    print(f"loading {a.model}", flush=True)
     tok, model = build(a.model)
+    print("model loaded", flush=True)
     res = train(
         load(a.data),
         model,
