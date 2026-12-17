@@ -1,0 +1,316 @@
+[
+  {
+    "start": 256,
+    "end": 482,
+    "text": "1.1 Supplier hereby appoints Distributor as its exclusive distributor of the Products in the Territory, and Supplier shall not appoint any other distributor, agent or reseller for the Products in the Territory during the Term.",
+    "labels": [
+      "Exclusivity"
+    ],
+    "scores": {
+      "Exclusivity": 0.88
+    },
+    "tier": "high"
+  },
+  {
+    "start": 484,
+    "end": 692,
+    "text": "1.2 During the Term and for a period of twelve (12) months thereafter, Distributor shall not, directly or indirectly, manufacture, sell or promote any product that competes with the Products in the Territory.",
+    "labels": [
+      "Non-Compete",
+      "Most Favored Nation",
+      "No-Solicit Of Customers"
+    ],
+    "scores": {
+      "Non-Compete": 0.807,
+      "Most Favored Nation": 0.095,
+      "No-Solicit Of Customers": 0.162
+    },
+    "tier": "high"
+  },
+  {
+    "start": 910,
+    "end": 1175,
+    "text": "2.1 Subject to the terms of this Agreement, Supplier grants to Distributor a non-exclusive, non-transferable, non-sublicensable license to use the Supplier trademarks and the Software solely for the purpose of marketing and supporting the Products in the Territory.",
+    "labels": [
+      "License Grant",
+      "Non-Transferable License"
+    ],
+    "scores": {
+      "License Grant": 0.949,
+      "Non-Transferable License": 0.811
+    },
+    "tier": "medium"
+  },
+  {
+    "start": 1330,
+    "end": 1553,
+    "text": "2.3 All intellectual property rights in any modifications, improvements or derivative works of the Software created by or for Distributor shall vest in and are hereby assigned to Supplier upon creation. 3. COMMERCIAL TERMS",
+    "labels": [
+      "Ip Ownership Assignment",
+      "Joint Ip Ownership"
+    ],
+    "scores": {
+      "Ip Ownership Assignment": 0.875,
+      "Joint Ip Ownership": 0.284
+    },
+    "tier": "high"
+  },
+  {
+    "start": 1555,
+    "end": 1828,
+    "text": "3.1 Distributor shall purchase Products with an aggregate invoice value of not less than AUD 2,000,000 in each Contract Year. If Distributor fails to meet this minimum, it shall pay Supplier the shortfall within thirty (30) days after the end of the relevant Contract Year.",
+    "labels": [
+      "Minimum Commitment",
+      "Price Restrictions"
+    ],
+    "scores": {
+      "Minimum Commitment": 0.904,
+      "Price Restrictions": 0.069
+    },
+    "tier": "high"
+  },
+  {
+    "start": 1830,
+    "end": 2022,
+    "text": "3.2 If Supplier offers any other customer in the Territory prices or terms more favourable than those in this Agreement, Supplier shall promptly offer the same prices and terms to Distributor.",
+    "labels": [
+      "Most Favored Nation"
+    ],
+    "scores": {
+      "Most Favored Nation": 0.102
+    },
+    "tier": "high"
+  },
+  {
+    "start": 2024,
+    "end": 2148,
+    "text": "3.3 Distributor shall pay Supplier a royalty equal to eight percent (8%) of Net Revenue received from sales of the Software.",
+    "labels": [
+      "Revenue/Profit Sharing"
+    ],
+    "scores": {
+      "Revenue/Profit Sharing": 0.93
+    },
+    "tier": "medium"
+  },
+  {
+    "start": 2290,
+    "end": 2593,
+    "text": "4.1 Distributor shall keep complete and accurate records of all sales of the Products. Supplier or its independent auditor may, on not less than ten (10) business days' notice and no more than once per Contract Year, inspect and audit those records during normal business hours. 5. TERM AND TERMINATION",
+    "labels": [
+      "Audit Rights"
+    ],
+    "scores": {
+      "Audit Rights": 0.978
+    },
+    "tier": "medium"
+  },
+  {
+    "start": 2595,
+    "end": 2760,
+    "text": "5.1 This Agreement commences on the Effective Date and continues for an initial term of three (3) years, unless terminated earlier in accordance with this Agreement.",
+    "labels": [
+      "Expiration Date"
+    ],
+    "scores": {
+      "Expiration Date": 0.893
+    },
+    "tier": "info"
+  },
+  {
+    "start": 2762,
+    "end": 2977,
+    "text": "5.2 Thereafter, this Agreement shall automatically renew for successive one (1) year periods unless either party gives written notice of non-renewal at least ninety (90) days before the end of the then-current term.",
+    "labels": [
+      "Price Restrictions",
+      "Most Favored Nation",
+      "Renewal Term",
+      "Notice Period To Terminate Renewal",
+      "Expiration Date"
+    ],
+    "scores": {
+      "Price Restrictions": 0.073,
+      "Most Favored Nation": 0.061,
+      "Renewal Term": 0.937,
+      "Notice Period To Terminate Renewal": 0.825,
+      "Expiration Date": 0.858
+    },
+    "tier": "high"
+  },
+  {
+    "start": 2979,
+    "end": 3117,
+    "text": "5.3 Supplier may terminate this Agreement for convenience at any time by giving Distributor not less than sixty (60) days' written notice.",
+    "labels": [
+      "Termination For Convenience"
+    ],
+    "scores": {
+      "Termination For Convenience": 0.868
+    },
+    "tier": "high"
+  },
+  {
+    "start": 3119,
+    "end": 3353,
+    "text": "5.4 Upon expiry or termination, Distributor shall, for a period of six (6) months, continue to provide first-line support to end customers who purchased the Products before the date of termination. 6. ASSIGNMENT AND CHANGE OF CONTROL",
+    "labels": [
+      "Post-Termination Services"
+    ],
+    "scores": {
+      "Post-Termination Services": 0.917
+    },
+    "tier": "medium"
+  },
+  {
+    "start": 3355,
+    "end": 3558,
+    "text": "6.1 Neither party may assign, transfer or novate this Agreement or any of its rights or obligations without the prior written consent of the other party, which consent shall not be unreasonably withheld.",
+    "labels": [
+      "Anti-Assignment"
+    ],
+    "scores": {
+      "Anti-Assignment": 0.944
+    },
+    "tier": "high"
+  },
+  {
+    "start": 3560,
+    "end": 3853,
+    "text": "6.2 Any change of control of Distributor, including the acquisition by any person of more than fifty percent (50%) of its voting shares, shall be deemed an assignment for the purposes of Section 6.1 and entitles Supplier to terminate this Agreement immediately on written notice. 7. LIABILITY",
+    "labels": [
+      "Change Of Control"
+    ],
+    "scores": {
+      "Change Of Control": 0.821
+    },
+    "tier": "high"
+  },
+  {
+    "start": 3855,
+    "end": 4150,
+    "text": "7.1 Except for liability arising from a party's fraud, wilful misconduct or breach of Section 9 (Confidentiality), each party's total aggregate liability under or in connection with this Agreement shall not exceed the total fees paid by Distributor in the twelve (12) months preceding the claim.",
+    "labels": [
+      "Uncapped Liability",
+      "Cap On Liability"
+    ],
+    "scores": {
+      "Uncapped Liability": 0.774,
+      "Cap On Liability": 0.97
+    },
+    "tier": "high"
+  },
+  {
+    "start": 4152,
+    "end": 4332,
+    "text": "7.2 Nothing in this Agreement limits either party's liability for death or personal injury caused by its negligence, or for any indemnity under Section 8, which shall be unlimited.",
+    "labels": [
+      "Cap On Liability"
+    ],
+    "scores": {
+      "Cap On Liability": 0.939
+    },
+    "tier": "medium"
+  },
+  {
+    "start": 4334,
+    "end": 4521,
+    "text": "7.3 If Distributor breaches Section 1.2, it shall pay Supplier, as liquidated damages and not as a penalty, an amount equal to AUD 250,000 for each such breach. 8. WARRANTY AND INSURANCE",
+    "labels": [
+      "Liquidated Damages"
+    ],
+    "scores": {
+      "Liquidated Damages": 0.672
+    },
+    "tier": "high"
+  },
+  {
+    "start": 4523,
+    "end": 4693,
+    "text": "8.1 Supplier warrants that the Products will be free from material defects in materials and workmanship for a period of twenty-four (24) months from the date of delivery.",
+    "labels": [
+      "Warranty Duration"
+    ],
+    "scores": {
+      "Warranty Duration": 0.873
+    },
+    "tier": "info"
+  },
+  {
+    "start": 4695,
+    "end": 4961,
+    "text": "8.2 Each party shall maintain, at its own cost, public liability insurance of not less than AUD 10,000,000 per occurrence and professional indemnity insurance of not less than AUD 5,000,000, and shall provide certificates of currency on request. 9. NON-SOLICITATION",
+    "labels": [
+      "Insurance"
+    ],
+    "scores": {
+      "Insurance": 0.955
+    },
+    "tier": "medium"
+  },
+  {
+    "start": 4963,
+    "end": 5144,
+    "text": "9.1 During the Term and for twelve (12) months thereafter, neither party shall solicit or hire any employee of the other party who was involved in the performance of this Agreement.",
+    "labels": [
+      "Most Favored Nation",
+      "No-Solicit Of Employees",
+      "No-Solicit Of Customers",
+      "Third Party Beneficiary"
+    ],
+    "scores": {
+      "Most Favored Nation": 0.124,
+      "No-Solicit Of Employees": 0.801,
+      "No-Solicit Of Customers": 0.316,
+      "Third Party Beneficiary": 0.18
+    },
+    "tier": "high"
+  },
+  {
+    "start": 5146,
+    "end": 5307,
+    "text": "9.2 Distributor shall not, during the Term, solicit any customer of Supplier outside the Territory to purchase products competing with the Products. 10. GENERAL",
+    "labels": [
+      "Non-Compete",
+      "Most Favored Nation",
+      "No-Solicit Of Customers",
+      "Third Party Beneficiary"
+    ],
+    "scores": {
+      "Non-Compete": 0.765,
+      "Most Favored Nation": 0.109,
+      "No-Solicit Of Customers": 0.231,
+      "Third Party Beneficiary": 0.099
+    },
+    "tier": "high"
+  },
+  {
+    "start": 5309,
+    "end": 5469,
+    "text": "10.1 This Agreement is governed by the laws of New South Wales, Australia, and each party submits to the non-exclusive jurisdiction of the courts of that State.",
+    "labels": [
+      "Governing Law"
+    ],
+    "scores": {
+      "Governing Law": 0.969
+    },
+    "tier": "info"
+  },
+  {
+    "start": 5471,
+    "end": 5585,
+    "text": "10.2 Neither party shall make any public statement that disparages the other party, its products or its personnel.",
+    "labels": [
+      "Covenant Not To Sue",
+      "Most Favored Nation",
+      "Non-Disparagement",
+      "Third Party Beneficiary"
+    ],
+    "scores": {
+      "Covenant Not To Sue": 0.565,
+      "Most Favored Nation": 0.06,
+      "Non-Disparagement": 0.52,
+      "Third Party Beneficiary": 0.123
+    },
+    "tier": "high"
+  }
+]
