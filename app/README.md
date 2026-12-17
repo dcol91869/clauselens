@@ -7,7 +7,7 @@ sdk: gradio
 app_file: app.py
 pinned: false
 license: apache-2.0
-short_description: Contract clause triage with a fine-tuned DeBERTa (CUAD)
+short_description: Contract clause triage with a fine-tuned transformer (CUAD)
 ---
 
 Demo of [clauselens](https://github.com/dcol91869/clauselens). Deploy by copying this `app/` folder

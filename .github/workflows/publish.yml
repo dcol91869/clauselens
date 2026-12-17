@@ -1,0 +1,70 @@
+# Publishes a model trained by "Train and evaluate" to the Hugging Face Hub and (re)deploys the
+# Gradio demo Space, without retraining. Uses the model artefact a training run uploaded
+# (kept for 30 days) and the HF_TOKEN repository secret (a Hugging Face write token).
+name: Publish to Hugging Face
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ID of the successful 'Train and evaluate' run (from its URL)"
+        required: true
+      model_name:
+        description: "Run name, i.e. the basename of the model id (e.g. distilroberta-base)"
+        required: true
+        default: distilroberta-base
+      hf_user:
+        description: "Hugging Face username or organisation"
+        required: true
+        default: dcol91869
+      deploy_space:
+        description: "Create/update the demo Space <hf_user>/clauselens and point it at this model"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: publish-hf
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install "huggingface_hub>=0.25"
+
+      - name: Download the trained model artefact
+        uses: actions/download-artifact@v4
+        with:
+          name: model-${{ inputs.model_name }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: artefact
+
+      - name: Check the artefact
+        run: |
+          ls -la artefact artefact/model
+          test -f artefact/model/config.json
+          test -f artefact/model/thresholds.json
+          ls artefact/model/*.safetensors
+
+      - name: Publish model and deploy Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          MODEL_NAME: ${{ inputs.model_name }}
+          HF_USER: ${{ inputs.hf_user }}
+          DEPLOY_SPACE: ${{ inputs.deploy_space }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ inputs.run_id }}
+        run: python scripts/publish_hf.py

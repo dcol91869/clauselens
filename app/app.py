@@ -14,7 +14,7 @@ import gradio as gr
 from clauselens.labels import REVIEW_TIER
 from clauselens.predict import ClauseDetector, summary_table
 
-MODEL_ID = os.environ.get("MODEL_ID", "dcol91869/clauselens-deberta-v3-small")
+MODEL_ID = os.environ.get("MODEL_ID", "dcol91869/clauselens-distilroberta-base")
 SAMPLE = (Path(__file__).parent / "sample_agreement.txt").read_text()
 detector = ClauseDetector(MODEL_ID)
 
