@@ -3,12 +3,12 @@ language: en
 license: cc-by-4.0
 library_name: transformers
 pipeline_tag: text-classification
-tags: [legal, contracts, cuad, multi-label-classification, deberta-v3]
+tags: [legal, contracts, cuad, multi-label-classification, roberta]
 datasets: [theatticusproject/cuad]
-base_model: microsoft/deberta-v3-small
+base_model: distilbert/distilroberta-base
 ---
 
-# clauselens-deberta-v3-small
+# clauselens-distilroberta-base
 
 Multi-label classifier that tags contract clauses with 37 CUAD clause types (e.g. Change Of Control,
 Uncapped Liability, Most Favored Nation, Non-Compete, Anti-Assignment). Code, training workflow and
@@ -31,6 +31,16 @@ negatives downsampled 3:1 for training only.
 See `metrics.json` and the repository's `docs/RESULTS.md` for chunk-level micro/macro F1, macro
 average precision, contract-level F1/recall, per-class results and error analysis against a TF-IDF
 baseline.
+
+| Test metric (102 CUAD test contracts) | This model | TF-IDF baseline |
+|---|---:|---:|
+| Chunk micro-F1 | 0.481 | 0.575 |
+| Chunk macro-F1 | 0.445 | 0.517 |
+| Contract-level F1 | 0.719 | 0.806 |
+| Contract-level recall | 0.796 | 0.818 |
+
+Trained on CPU only (3 epochs, 26,168 chunks, max 256 tokens). It does **not** beat the TF-IDF
+baseline overall; use it as a reference point, not a production model.
 
 ## Limitations and risks
 - US public-company drafting; other jurisdictions and contract types may degrade accuracy.

@@ -2,10 +2,10 @@
 
 ![clauselens: find the clauses that matter in a commercial contract](docs/assets/clauselens-banner.png)
 
-**Find the clauses that matter in a commercial contract.** A transformer (DeBERTa-v3) fine-tuned on
+**Find the clauses that matter in a commercial contract.** A fine-tuned transformer (DistilRoBERTa) trained on
 CUAD, 510 contracts annotated by lawyers, to detect 37 clause types: change of control, uncapped
-liability, most-favoured-nation, non-compete, anti-assignment and more. It's evaluated honestly
-against a strong classical baseline, at the level a reviewer actually cares about.
+liability, most-favoured-nation, non-compete, anti-assignment and more. It's evaluated honestly against a strong classical baseline, at the level a reviewer actually
+cares about, and on a CPU-only budget the classical baseline still wins (see Results).
 
 [![CI](https://github.com/dcol91869/clauselens/actions/workflows/ci.yml/badge.svg)](https://github.com/dcol91869/clauselens/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -16,15 +16,32 @@ against a strong classical baseline, at the level a reviewer actually cares abou
 ## Results
 
 Test set: CUAD's official test split (102 contracts, 15,401 clause chunks, 1,600 labelled), never
-seen in training or threshold tuning.
+seen in training or threshold tuning. Per-class thresholds were tuned on validation contracts only.
 
-| Metric | TF-IDF + logistic regression | DeBERTa-v3-small (fine-tuned) |
+| Metric | TF-IDF + logistic regression | DistilRoBERTa (fine-tuned, CPU budget) |
 |---|---:|---:|
-| Chunk micro-F1 | 0.575 | *training run pending* |
-| Chunk macro-F1 (37 types) | 0.517 | |
-| Chunk macro average precision | 0.557 | |
-| **Contract-level F1** ("does this contract contain clause X?") | 0.806 | |
-| Contract-level recall | 0.818 | |
+| Chunk micro-F1 | **0.575** | 0.481 |
+| Chunk macro-F1 (37 types) | **0.517** | 0.445 |
+| Chunk macro average precision | **0.557** | 0.474 |
+| **Contract-level F1** ("does this contract contain clause X?") | **0.806** | 0.719 |
+| Contract-level recall | **0.818** | 0.796 |
+| Contract-level precision | **0.795** | 0.656 |
+
+**The baseline wins, and that is the finding.** The transformer was trained on a free GitHub Actions
+CPU runner: 3 epochs, 26,168 chunks (negatives downsampled 3:1), 256-token windows, about 225
+minutes. Under that budget:
+
+- It beats TF-IDF on some semantically varied clauses: Non-Disparagement (0.50 vs 0.24), Minimum
+  Commitment (0.52 vs 0.44) and Insurance (0.77 vs 0.71), and ties on Governing Law and Anti-Assignment.
+- It loses on rare classes. Thresholds tuned on a handful of validation examples transfer badly:
+  Most Favored Nation has 3 test positives and 249 false positives at a 0.10 threshold.
+- Validation micro-F1 reached 0.575 at epoch 3, against 0.481 on test, which also points to
+  threshold overfitting on the small validation split.
+
+What I'd do next with a GPU: train on all negatives at 512 tokens, use DeBERTa-v3 or a legal-domain
+encoder with safetensors weights, and fall back to a global threshold for classes with too few
+validation positives. The `train.yml` workflow takes the model name as an input, so that's a one-line
+change.
 
 Full per-clause results, confusions and quoted error examples: [docs/RESULTS.md](docs/RESULTS.md).
 <!-- RESULTS:END -->
@@ -75,13 +92,13 @@ clauselens prepare --cuad /tmp/cuad_data
 clauselens baseline
 
 # 3. Fine-tune (GPU recommended; CPU works with --max-minutes)
-clauselens train --model microsoft/deberta-v3-small --out results/deberta-v3-small
+clauselens train --model distilroberta-base --out results/distilroberta-base
 
 # 4. Compare and analyse errors
-clauselens report --run tfidf=results/tfidf --run deberta=results/deberta-v3-small
+clauselens report --run tfidf=results/tfidf --run distilroberta=results/distilroberta-base
 
 # 5. Review a contract
-clauselens predict examples/sample_agreement.txt --model results/deberta-v3-small/model --html report.html
+clauselens predict examples/sample_agreement.txt --model results/distilroberta-base/model --html report.html
 ```
 
 `predict` prints a summary and writes an HTML report with flagged clauses highlighted by review tier:
