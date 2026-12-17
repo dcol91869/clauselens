@@ -83,6 +83,9 @@ def predict_proba(
         if log_every and (b + 1) % log_every == 0:
             done = (b + 1) * batch_size
             print(f"  scoring {done}/{len(texts)} ({done / (time.time() - t0):.1f}/s)", flush=True)
+    if not np.isfinite(out).all():
+        bad = int((~np.isfinite(out)).any(axis=1).sum())
+        raise RuntimeError(f"model produced non-finite scores for {bad}/{len(texts)} chunks: weights diverged")
     return out
 
 
@@ -144,11 +147,26 @@ def train(
         chunks = [order[i : i + batch_size] for i in range(0, len(order), batch_size)]
         rng.shuffle(chunks)
         running = 0.0
+        skipped, max_skipped = 0, max(10, len(chunks) // 100)
         for b, idx in enumerate(chunks):
             enc = tok([texts[j] for j in idx], truncation=True, max_length=max_len, padding=True, return_tensors="pt")
             loss = loss_fn(model(**enc).logits, torch.from_numpy(y_tr[idx]))
+            if not torch.isfinite(loss):
+                # DeBERTa-v3 can produce non-finite logits on rare batches; skip the update
+                # rather than let one bad batch poison the weights.
+                opt.zero_grad(set_to_none=True)
+                skipped += 1
+                if skipped > max_skipped:
+                    raise RuntimeError(f"training diverged: {skipped} batches with non-finite loss")
+                continue
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            gnorm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            if not torch.isfinite(gnorm):
+                opt.zero_grad(set_to_none=True)
+                skipped += 1
+                if skipped > max_skipped:
+                    raise RuntimeError(f"training diverged: {skipped} batches with non-finite gradients")
+                continue
             opt.step()
             sched.step()
             opt.zero_grad(set_to_none=True)
