@@ -39,8 +39,10 @@ baseline.
 | Contract-level F1 | 0.719 | 0.806 |
 | Contract-level recall | 0.796 | 0.818 |
 
-Trained on CPU only (3 epochs, 26,168 chunks, max 256 tokens). It does **not** beat the TF-IDF
-baseline overall; use it as a reference point, not a production model.
+Trained on CPU only (2.4 epochs within a 200-minute budget, 26,168 chunks, max 256 tokens). It does **not** beat the TF-IDF
+baseline overall; use it as a reference point, not a production model. It is the stronger of the
+two transformers tried: DeBERTa-v3-small, under the same budget, reached test micro-F1 0.365 and
+contract-level F1 0.663.
 
 ## Limitations and risks
 - US public-company drafting; other jurisdictions and contract types may degrade accuracy.

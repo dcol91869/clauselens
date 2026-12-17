@@ -19,32 +19,45 @@ cares about, and on a CPU-only budget the classical baseline still wins (see Res
 Test set: CUAD's official test split (102 contracts, 15,401 clause chunks, 1,600 labelled), never
 seen in training or threshold tuning. Per-class thresholds were tuned on validation contracts only.
 
-| Metric | TF-IDF + logistic regression | DistilRoBERTa (fine-tuned, CPU budget) |
-|---|---:|---:|
-| Chunk micro-F1 | **0.575** | 0.481 |
-| Chunk macro-F1 (37 types) | **0.517** | 0.445 |
-| Chunk macro average precision | **0.557** | 0.474 |
-| **Contract-level F1** ("does this contract contain clause X?") | **0.806** | 0.719 |
-| Contract-level recall | **0.818** | 0.796 |
-| Contract-level precision | **0.795** | 0.656 |
+| Metric | TF-IDF + logistic regression | DistilRoBERTa (fine-tuned) | DeBERTa-v3-small (fine-tuned) |
+|---|---:|---:|---:|
+| Chunk micro-F1 | **0.575** | 0.481 | 0.365 |
+| Chunk macro-F1 (37 types) | **0.517** | 0.445 | 0.355 |
+| Chunk macro average precision | **0.557** | 0.474 | 0.335 |
+| **Contract-level F1** ("does this contract contain clause X?") | **0.806** | 0.719 | 0.663 |
+| Contract-level recall | 0.818 | 0.796 | **0.821** |
+| Contract-level precision | **0.795** | 0.656 | 0.556 |
 
-**The baseline wins, and that is the finding.** The transformer was trained on a free GitHub Actions
-CPU runner: 3 epochs, 26,168 chunks (negatives downsampled 3:1), 256-token windows, about 225
-minutes. Under that budget:
+**The baseline wins, and that is the finding.** Both transformers were trained on a free GitHub
+Actions CPU runner with the same budget: up to 3 epochs or 200 minutes of training, whichever came
+first, on 26,168 chunks (negatives downsampled 3:1), 256-token windows, learning rate 3e-5. The time
+limit came first: DistilRoBERTa completed 2.4 epochs and the slower DeBERTa-v3-small 2.0. Under that
+budget:
 
-- It beats TF-IDF on some semantically varied clauses: Non-Disparagement (0.50 vs 0.24), Minimum
-  Commitment (0.52 vs 0.44) and Insurance (0.77 vs 0.71), and ties on Governing Law and Anti-Assignment.
-- It loses on rare classes. Thresholds tuned on a handful of validation examples transfer badly:
-  Most Favored Nation has 3 test positives and 249 false positives at a 0.10 threshold.
-- Validation micro-F1 reached 0.575 at epoch 3, against 0.481 on test, which also points to
-  threshold overfitting on the small validation split.
+- DistilRoBERTa beats TF-IDF on some semantically varied clauses: Non-Disparagement (0.50 vs 0.24),
+  Minimum Commitment (0.52 vs 0.44) and Insurance (0.77 vs 0.71), and ties on Governing Law and
+  Anti-Assignment.
+- Both transformers lose on rare classes. Thresholds tuned on a handful of validation examples transfer
+  badly: for DistilRoBERTa, Most Favored Nation has 3 test positives and 249 false positives at a 0.10
+  threshold.
+- DeBERTa-v3-small was still learning when the budget ran out (validation micro-F1 0.24 after one
+  epoch, 0.41 after two). DeBERTa-v3 is known to need more steps and a higher learning rate than
+  RoBERTa-family models, so this is under-training, not a ceiling. It matches the baseline on
+  contract-level recall (0.821), the metric that matters most for "flag it for a lawyer".
 
-What I'd do next with a GPU: train on all negatives at 512 tokens, use DeBERTa-v3 or a legal-domain
-encoder with safetensors weights, and fall back to a global threshold for classes with too few
-validation positives. The `train.yml` workflow takes the model name as an input, so that's a one-line
-change.
+**Engineering note.** The first DeBERTa runs failed. Its checkpoint is stored in float16; recent
+`transformers` load weights in the stored dtype, so fine-tuning ran in half precision on CPU, AdamW's
+first update overflowed, and every later loss was NaN. Training now always casts to float32 and logs
+the checkpoint dtype, and it stops early with a clear error if losses go non-finite rather than burning
+four hours of compute.
 
-Full per-clause results, confusions and quoted error examples: [docs/RESULTS.md](docs/RESULTS.md).
+What I'd do next with a GPU: train on all negatives at 512 tokens, run DeBERTa-v3 at a higher learning
+rate (5e-5 to 1e-4) for more epochs, try a legal-domain encoder with safetensors weights, and fall back
+to a global threshold for classes with too few validation positives. The `train.yml` workflow takes the
+model name and epochs as inputs.
+
+Full per-clause results for all three models, confusions and quoted error examples:
+[docs/RESULTS.md](docs/RESULTS.md).
 <!-- RESULTS:END -->
 
 ## The task, framed for review work
