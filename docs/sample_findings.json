@@ -7,7 +7,7 @@
       "Exclusivity"
     ],
     "scores": {
-      "Exclusivity": 0.88
+      "Exclusivity": 0.755
     },
     "tier": "high"
   },
@@ -16,14 +16,18 @@
     "end": 692,
     "text": "1.2 During the Term and for a period of twelve (12) months thereafter, Distributor shall not, directly or indirectly, manufacture, sell or promote any product that competes with the Products in the Territory.",
     "labels": [
+      "Exclusivity",
       "Non-Compete",
       "Most Favored Nation",
-      "No-Solicit Of Customers"
+      "Liquidated Damages",
+      "Competitive Restriction Exception"
     ],
     "scores": {
-      "Non-Compete": 0.807,
-      "Most Favored Nation": 0.095,
-      "No-Solicit Of Customers": 0.162
+      "Exclusivity": 0.806,
+      "Non-Compete": 0.674,
+      "Most Favored Nation": 0.072,
+      "Liquidated Damages": 0.067,
+      "Competitive Restriction Exception": 0.391
     },
     "tier": "high"
   },
@@ -33,11 +37,17 @@
     "text": "2.1 Subject to the terms of this Agreement, Supplier grants to Distributor a non-exclusive, non-transferable, non-sublicensable license to use the Supplier trademarks and the Software solely for the purpose of marketing and supporting the Products in the Territory.",
     "labels": [
       "License Grant",
-      "Non-Transferable License"
+      "Irrevocable Or Perpetual License",
+      "Non-Transferable License",
+      "Affiliate License-Licensee",
+      "Affiliate License-Licensor"
     ],
     "scores": {
-      "License Grant": 0.949,
-      "Non-Transferable License": 0.811
+      "License Grant": 0.973,
+      "Irrevocable Or Perpetual License": 0.794,
+      "Non-Transferable License": 0.906,
+      "Affiliate License-Licensee": 0.585,
+      "Affiliate License-Licensor": 0.297
     },
     "tier": "medium"
   },
@@ -50,8 +60,8 @@
       "Joint Ip Ownership"
     ],
     "scores": {
-      "Ip Ownership Assignment": 0.875,
-      "Joint Ip Ownership": 0.284
+      "Ip Ownership Assignment": 0.785,
+      "Joint Ip Ownership": 0.146
     },
     "tier": "high"
   },
@@ -60,24 +70,10 @@
     "end": 1828,
     "text": "3.1 Distributor shall purchase Products with an aggregate invoice value of not less than AUD 2,000,000 in each Contract Year. If Distributor fails to meet this minimum, it shall pay Supplier the shortfall within thirty (30) days after the end of the relevant Contract Year.",
     "labels": [
-      "Minimum Commitment",
-      "Price Restrictions"
+      "Liquidated Damages"
     ],
     "scores": {
-      "Minimum Commitment": 0.904,
-      "Price Restrictions": 0.069
-    },
-    "tier": "high"
-  },
-  {
-    "start": 1830,
-    "end": 2022,
-    "text": "3.2 If Supplier offers any other customer in the Territory prices or terms more favourable than those in this Agreement, Supplier shall promptly offer the same prices and terms to Distributor.",
-    "labels": [
-      "Most Favored Nation"
-    ],
-    "scores": {
-      "Most Favored Nation": 0.102
+      "Liquidated Damages": 0.065
     },
     "tier": "high"
   },
@@ -89,9 +85,21 @@
       "Revenue/Profit Sharing"
     ],
     "scores": {
-      "Revenue/Profit Sharing": 0.93
+      "Revenue/Profit Sharing": 0.805
     },
     "tier": "medium"
+  },
+  {
+    "start": 2150,
+    "end": 2288,
+    "text": "3.4 Supplier may not increase the prices set out in Schedule B by more than three percent (3%) in any Contract Year. 4. RECORDS AND AUDIT",
+    "labels": [
+      "Liquidated Damages"
+    ],
+    "scores": {
+      "Liquidated Damages": 0.074
+    },
+    "tier": "high"
   },
   {
     "start": 2290,
@@ -101,7 +109,7 @@
       "Audit Rights"
     ],
     "scores": {
-      "Audit Rights": 0.978
+      "Audit Rights": 0.951
     },
     "tier": "medium"
   },
@@ -113,7 +121,7 @@
       "Expiration Date"
     ],
     "scores": {
-      "Expiration Date": 0.893
+      "Expiration Date": 0.907
     },
     "tier": "info"
   },
@@ -122,18 +130,16 @@
     "end": 2977,
     "text": "5.2 Thereafter, this Agreement shall automatically renew for successive one (1) year periods unless either party gives written notice of non-renewal at least ninety (90) days before the end of the then-current term.",
     "labels": [
-      "Price Restrictions",
       "Most Favored Nation",
       "Renewal Term",
       "Notice Period To Terminate Renewal",
       "Expiration Date"
     ],
     "scores": {
-      "Price Restrictions": 0.073,
-      "Most Favored Nation": 0.061,
-      "Renewal Term": 0.937,
-      "Notice Period To Terminate Renewal": 0.825,
-      "Expiration Date": 0.858
+      "Most Favored Nation": 0.054,
+      "Renewal Term": 0.924,
+      "Notice Period To Terminate Renewal": 0.818,
+      "Expiration Date": 0.907
     },
     "tier": "high"
   },
@@ -145,7 +151,7 @@
       "Termination For Convenience"
     ],
     "scores": {
-      "Termination For Convenience": 0.868
+      "Termination For Convenience": 0.65
     },
     "tier": "high"
   },
@@ -154,12 +160,14 @@
     "end": 3353,
     "text": "5.4 Upon expiry or termination, Distributor shall, for a period of six (6) months, continue to provide first-line support to end customers who purchased the Products before the date of termination. 6. ASSIGNMENT AND CHANGE OF CONTROL",
     "labels": [
+      "Liquidated Damages",
       "Post-Termination Services"
     ],
     "scores": {
-      "Post-Termination Services": 0.917
+      "Liquidated Damages": 0.109,
+      "Post-Termination Services": 0.765
     },
-    "tier": "medium"
+    "tier": "high"
   },
   {
     "start": 3355,
@@ -169,7 +177,7 @@
       "Anti-Assignment"
     ],
     "scores": {
-      "Anti-Assignment": 0.944
+      "Anti-Assignment": 0.929
     },
     "tier": "high"
   },
@@ -181,7 +189,7 @@
       "Change Of Control"
     ],
     "scores": {
-      "Change Of Control": 0.821
+      "Change Of Control": 0.416
     },
     "tier": "high"
   },
@@ -194,8 +202,8 @@
       "Cap On Liability"
     ],
     "scores": {
-      "Uncapped Liability": 0.774,
-      "Cap On Liability": 0.97
+      "Uncapped Liability": 0.755,
+      "Cap On Liability": 0.965
     },
     "tier": "high"
   },
@@ -204,22 +212,12 @@
     "end": 4332,
     "text": "7.2 Nothing in this Agreement limits either party's liability for death or personal injury caused by its negligence, or for any indemnity under Section 8, which shall be unlimited.",
     "labels": [
+      "Uncapped Liability",
       "Cap On Liability"
     ],
     "scores": {
-      "Cap On Liability": 0.939
-    },
-    "tier": "medium"
-  },
-  {
-    "start": 4334,
-    "end": 4521,
-    "text": "7.3 If Distributor breaches Section 1.2, it shall pay Supplier, as liquidated damages and not as a penalty, an amount equal to AUD 250,000 for each such breach. 8. WARRANTY AND INSURANCE",
-    "labels": [
-      "Liquidated Damages"
-    ],
-    "scores": {
-      "Liquidated Damages": 0.672
+      "Uncapped Liability": 0.74,
+      "Cap On Liability": 0.961
     },
     "tier": "high"
   },
@@ -228,40 +226,34 @@
     "end": 4693,
     "text": "8.1 Supplier warrants that the Products will be free from material defects in materials and workmanship for a period of twenty-four (24) months from the date of delivery.",
     "labels": [
+      "Most Favored Nation",
       "Warranty Duration"
     ],
     "scores": {
-      "Warranty Duration": 0.873
+      "Most Favored Nation": 0.051,
+      "Warranty Duration": 0.68
     },
-    "tier": "info"
-  },
-  {
-    "start": 4695,
-    "end": 4961,
-    "text": "8.2 Each party shall maintain, at its own cost, public liability insurance of not less than AUD 10,000,000 per occurrence and professional indemnity insurance of not less than AUD 5,000,000, and shall provide certificates of currency on request. 9. NON-SOLICITATION",
-    "labels": [
-      "Insurance"
-    ],
-    "scores": {
-      "Insurance": 0.955
-    },
-    "tier": "medium"
+    "tier": "high"
   },
   {
     "start": 4963,
     "end": 5144,
     "text": "9.1 During the Term and for twelve (12) months thereafter, neither party shall solicit or hire any employee of the other party who was involved in the performance of this Agreement.",
     "labels": [
+      "Change Of Control",
+      "Liquidated Damages",
       "Most Favored Nation",
       "No-Solicit Of Employees",
       "No-Solicit Of Customers",
       "Third Party Beneficiary"
     ],
     "scores": {
-      "Most Favored Nation": 0.124,
-      "No-Solicit Of Employees": 0.801,
-      "No-Solicit Of Customers": 0.316,
-      "Third Party Beneficiary": 0.18
+      "Change Of Control": 0.535,
+      "Liquidated Damages": 0.152,
+      "Most Favored Nation": 0.053,
+      "No-Solicit Of Employees": 0.5,
+      "No-Solicit Of Customers": 0.175,
+      "Third Party Beneficiary": 0.053
     },
     "tier": "high"
   },
@@ -271,15 +263,19 @@
     "text": "9.2 Distributor shall not, during the Term, solicit any customer of Supplier outside the Territory to purchase products competing with the Products. 10. GENERAL",
     "labels": [
       "Non-Compete",
+      "Liquidated Damages",
       "Most Favored Nation",
-      "No-Solicit Of Customers",
-      "Third Party Beneficiary"
+      "No-Solicit Of Employees",
+      "Competitive Restriction Exception",
+      "No-Solicit Of Customers"
     ],
     "scores": {
-      "Non-Compete": 0.765,
-      "Most Favored Nation": 0.109,
-      "No-Solicit Of Customers": 0.231,
-      "Third Party Beneficiary": 0.099
+      "Non-Compete": 0.691,
+      "Liquidated Damages": 0.135,
+      "Most Favored Nation": 0.079,
+      "No-Solicit Of Employees": 0.401,
+      "Competitive Restriction Exception": 0.364,
+      "No-Solicit Of Customers": 0.2
     },
     "tier": "high"
   },
@@ -291,26 +287,8 @@
       "Governing Law"
     ],
     "scores": {
-      "Governing Law": 0.969
+      "Governing Law": 0.983
     },
     "tier": "info"
-  },
-  {
-    "start": 5471,
-    "end": 5585,
-    "text": "10.2 Neither party shall make any public statement that disparages the other party, its products or its personnel.",
-    "labels": [
-      "Covenant Not To Sue",
-      "Most Favored Nation",
-      "Non-Disparagement",
-      "Third Party Beneficiary"
-    ],
-    "scores": {
-      "Covenant Not To Sue": 0.565,
-      "Most Favored Nation": 0.06,
-      "Non-Disparagement": 0.52,
-      "Third Party Beneficiary": 0.123
-    },
-    "tier": "high"
   }
 ]
