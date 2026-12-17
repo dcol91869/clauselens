@@ -21,6 +21,7 @@ import tempfile
 from pathlib import Path
 
 from huggingface_hub import HfApi
+from huggingface_hub.errors import HfHubHTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "artefact"
@@ -75,23 +76,32 @@ def main() -> int:
         )
     print(f"model: https://huggingface.co/{model_id}")
 
+    space_ok = False
     if os.environ.get("DEPLOY_SPACE", "true").lower() == "true":
         space_id = f"{user}/clauselens"
-        api.create_repo(space_id, repo_type="space", space_sdk="gradio", exist_ok=True)
-        api.add_space_variable(space_id, "MODEL_ID", model_id)
-        api.upload_folder(
-            folder_path=str(ROOT / "app"),
-            repo_id=space_id,
-            repo_type="space",
-            commit_message=f"Deploy clauselens demo with {model_id}",
-        )
-        print(f"space: https://huggingface.co/spaces/{space_id}")
+        try:
+            api.create_repo(space_id, repo_type="space", space_sdk="gradio", exist_ok=True)
+            api.add_space_variable(space_id, "MODEL_ID", model_id)
+            api.upload_folder(
+                folder_path=str(ROOT / "app"),
+                repo_id=space_id,
+                repo_type="space",
+                commit_message=f"Deploy clauselens demo with {model_id}",
+            )
+            space_ok = True
+            print(f"space: https://huggingface.co/spaces/{space_id}")
+        except HfHubHTTPError as e:
+            if e.response is not None and e.response.status_code == 402:
+                # Hugging Face requires a PRO plan to host Gradio Spaces on free CPU hardware.
+                print("::warning::Space not deployed: this Hugging Face account needs PRO to host a Gradio Space")
+            else:
+                raise
 
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a") as fh:
             fh.write(f"Model: https://huggingface.co/{model_id}\n\n")
-            if os.environ.get("DEPLOY_SPACE", "true").lower() == "true":
+            if space_ok:
                 fh.write(f"Demo: https://huggingface.co/spaces/{user}/clauselens\n")
     return 0
 

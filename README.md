@@ -7,6 +7,7 @@ CUAD, 510 contracts annotated by lawyers, to detect 37 clause types: change of c
 liability, most-favoured-nation, non-compete, anti-assignment and more. It's evaluated honestly against a strong classical baseline, at the level a reviewer actually
 cares about, and on a CPU-only budget the classical baseline still wins (see Results).
 
+[![model on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20model-clauselens--distilroberta--base-yellow)](https://huggingface.co/dcol91869/clauselens-distilroberta-base)
 [![CI](https://github.com/dcol91869/clauselens/actions/workflows/ci.yml/badge.svg)](https://github.com/dcol91869/clauselens/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![data](https://img.shields.io/badge/data-CUAD%20v1%20(CC%20BY%204.0)-orange)
