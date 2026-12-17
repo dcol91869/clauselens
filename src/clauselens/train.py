@@ -47,6 +47,12 @@ def build(model_name: str):
         id2label=dict(enumerate(LABELS)),
         label2id={lab: i for i, lab in enumerate(LABELS)},
     )
+    loaded = next(model.parameters()).dtype
+    # Recent transformers load weights in the checkpoint's stored dtype. Some checkpoints (e.g.
+    # DeBERTa-v3) would then train in half precision on CPU, where AdamW's first update overflows
+    # and every later loss is NaN. Always train in float32.
+    model = model.float()
+    print(f"model weights loaded as {loaded}; training in {next(model.parameters()).dtype}", flush=True)
     return tok, model
 
 
